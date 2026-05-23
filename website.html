@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>intactads</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #07080a;
+        }
+
+        .glass {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-strong {
+            background: rgba(7, 8, 10, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #a855f7 0%, #7c3aed 30%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .glow {
+            box-shadow: 0 0 40px rgba(124, 58, 237, 0.15), 0 0 80px rgba(34, 211, 238, 0.1);
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-float-delay {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .animate-float-slow {
+            animation: float 8s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px)
+            }
+
+            50% {
+                transform: translateY(-12px)
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .fade-up.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.8s;
+        }
+
+        .shine:hover::after {
+            left: 150%;
+        }
+
+        .grid-bg {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+
+<body class="bg-[#07080a] text-zinc-100 selection:bg-violet-500/30 selection:text-white">
+    <!-- Background -->
+    <div class="fixed inset-0 -z-10">
+        <div class="absolute inset-0 bg-[#07080a]"></div>
+        <div class="absolute top-[-20%] left-[-10%] w- h- rounded-full bg-violet-600/20 blur-"></div>
+        <div class="absolute bottom-[-30%] right-[-15%] w- h- rounded-full bg-cyan-500/20 blur-"></div>
+        <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w- h- rounded-full bg-fuchsia-600/10 blur-"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="mt-4 glass-strong rounded-2xl px-6 sm:px-8">
+                <div class="flex h-16 items-center justify-between">
+                    <a href="#" class="flex items-center gap-2.5">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-cyan-400 flex items-center justify-center glow">
+                            <span class="font-black text-black text-sm">i</span>
+                        </div>
+                        <span class="text-xl font-semibold tracking-tight">intact<span
+                                class="gradient-text font-extrabold">ads</span></span>
+                    </a>
+                    <div class="hidden md:flex items-center gap-8">
+                        <a href="#work" class="text-sm text-zinc-400 hover:text-white transition">Work</a>
+                        <a href="#services" class="text-sm text-zinc-400 hover:text-white transition">Services</a>
+                        <a href="#process" class="text-sm text-zinc-400 hover:text-white transition">Process</a>
+                        <a href="#pricing" class="text-sm text-zinc-400 hover:text-white transition">Pricing</a>
+                        <a href="#contact" class="text-sm text-zinc-400 hover:text-white transition">Contact</a>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="#contact"
+                            class="hidden sm:inline-flex items-center gap-2 px-4 h-10 rounded-xl bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition shine">
+                            Get Quote
+                        </a>
+                        <button id="menuBtn" class="md:hidden w-10 h-10 grid place-items-center rounded-xl glass">
+                            <i data-lucide="menu" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile -->
+        <div id="mobileMenu" class="md:hidden hidden mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="mt-2 glass-strong rounded-2xl p-4 space-y-1">
+                <a href="#work" class="block px-3 py-2.5 rounded-xl hover:bg-white/5">Work</a>
+                <a href="#services" class="block px-3 py-2.5 rounded-xl hover:bg-white/5">Services</a>
+                <a href="#process" class="block px-3 py-2.5 rounded-xl hover:bg-white/5">Process</a>
+                <a href="#pricing" class="block px-3 py-2.5 rounded-xl hover:bg-white/5">Pricing</a>
+                <a href="#contact" class="block px-3 py-2.5 rounded-xl hover:bg-white/5">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative pt-40 pb-24 lg:pt-52 lg:pb-32 overflow-hidden">
+        <div
+            class="absolute inset-0 grid-bg opacity-[0.15] [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_80%)]">
+        </div>
+        <div class="relative mx-auto max-w- px-6 lg:px-8">
+            <div class="max-w-">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass mb-6 fade-up">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs text-zinc-300">Based in Ahmedabad, India • Available worldwide</span>
+                </div>
+                <h1 class="text-[clamp(40px,7vw,84px)] font-[900] leading-[0.9] tracking-[-0.02em] fade-up"
+                    style="transition-delay:0.05s">
+                    AI Media Marketing
+                    <br>
+                    <span class="gradient-text">that Converts</span>
+                </h1>
+                <p class="mt-6 max-w- text- sm:text- leading-relaxed text-zinc-400 fade-up"
+                    style="transition-delay:0.1s">
+                    We build AI-powered ads, videos, and campaigns for brands that want scale without the guesswork.
+                    Based in Ahmedabad, India.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-3 fade-up" style="transition-delay:0.15s">
+                    <a href="#work"
+                        class="shine group relative inline-flex items-center justify-center gap-2 px-6 h- rounded-2xl bg-white text-black font-semibold hover:translate-y-[-1px] transition-all">
+                        <span>View Work</span>
+                        <i data-lucide="arrow-up-right"
+                            class="w-4 h-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                    </a>
+                    <a href="https://wa.me/918799190509?text=Hi%20intactads,%20I%20want%20AI%20ads%20that%20convert"
+                        target="_blank"
+                        class="inline-flex items-center justify-center gap-2 px-6 h- rounded-2xl glass hover:bg-white/10 transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>WhatsApp Us</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Floating Stats -->
+            <div class="hidden lg:block">
+                <div class="absolute right-[5%] top-[10%] glass rounded-3xl p-5 w- animate-float glow fade-up"
+                    style="transition-delay:0.2s">
+                    <div class="text-3xl font-bold gradient-text">+230%</div>
+                    <div class="text-xs text-zinc-400 mt-1">avg ROAS lift</div>
+                    <div class="mt-3 h- w-full rounded-lg bg-white/5 overflow-hidden flex items-end gap-0.5 p-1">
+                        <div class="w-1/6 h-[40%] bg-violet-500/70 rounded-sm"></div>
+                        <div class="w-1/6 h-[60%] bg-violet-500/70 rounded-sm"></div>
+                        <div class="w-1/6 h-[80%] bg-violet-500/70 rounded-sm"></div>
+                        <div class="w-1/6 h-[55%] bg-violet-500/70 rounded-sm"></div>
+                        <div class="w-1/6 h-[90%] bg-cyan-400/80 rounded-sm"></div>
+                        <div class="w-1/6 h-[100%] bg-cyan-400 rounded-sm"></div>
+                    </div>
+                </div>
+                <div class="absolute right-[18%] top-[55%] glass rounded-2xl px-4 py-3 animate-float-delay fade-up"
+                    style="transition-delay:0.3s">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-white/10 grid place-items-center"><i data-lucide="zap"
+                                class="w-4 h-4 text-amber-300"></i></div>
+                        <div>
+                            <div class="text-sm font-semibold">48hr turnaround</div>
+                            <div class="text- text-zinc-500">from brief to live</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute right-[2%] bottom-[5%] glass rounded-2xl px-4 py-3 animate-float-slow fade-up"
+                    style="transition-delay:0.4s">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-white/10 grid place-items-center"><i data-lucide="rocket"
+                                class="w-4 h-4 text-cyan-300"></i></div>
+                        <div>
+                            <div class="text-sm font-semibold">50+ brands</div>
+                            <div class="text- text-zinc-500">D2C, local, SaaS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted -->
+    <section class="py-12 border-y border-white/5 bg-white/[0.01]">
+        <div class="mx-auto max-w- px-6 lg:px-8">
+            <p class="text-center text-xs uppercase tracking-widest text-zinc-500">Trusted by forward-thinking brands
+            </p>
+            <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8 opacity-60">
+                <div class="h-10 grid place-items-center text-zinc-400 font-semibold tracking-[0.2em]">NOVA</div>
+                <div class="h-10 grid place-items-center text-zinc-400 font-semibold tracking-[0.2em]">LUMINA</div>
+                <div class="h-10 grid place-items-center text-zinc-400 font-semibold tracking-[0.2em]">ATLAS</div>
+                <div class="h-10 grid place-items-center text-zinc-400 font-semibold tracking-[0.2em]">KINETIC</div>
+                <div class="h-10 grid place-items-center text-zinc-400 font-semibold tracking-[0.2em]">ORBIT</div>
+                <div class="h-10 grid place-items-center text-zinc-400 font-semibold tracking-[0.2em]">PULSE</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 sm:py-32">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="max-w-2xl fade-up">
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight">AI that does the heavy lifting</h2>
+                <p class="mt-3 text-zinc-400">Full-stack media marketing — creative, performance, and automation in one
+                    team.</p>
+            </div>
+            <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Card 1 -->
+                <div class="group glass rounded-3xl p-px hover:-translate-y-1 transition-all duration-300 fade-up">
+                    <div class="h-full rounded-3xl bg-[#0b0c10] p-7">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-600/30 to-violet-600/10 border border-violet-500/20 grid place-items-center group-hover:scale-110 transition">
+                            <i data-lucide="video" class="w-5 h-5 text-violet-300"></i>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold">AI Video Ads</h3>
+                        <p class="mt-2 text-sm text-zinc-400">Scroll-stopping ads generated in hours, not weeks.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group glass rounded-3xl p-px hover:-translate-y-1 transition-all duration-300 fade-up"
+                    style="transition-delay:0.05s">
+                    <div class="h-full rounded-3xl bg-[#0b0c10] p-7">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-fuchsia-600/30 to-fuchsia-600/10 border border-fuchsia-500/20 grid place-items-center group-hover:scale-110 transition">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-fuchsia-300"></i>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold">AI Content Studio</h3>
+                        <p class="mt-2 text-sm text-zinc-400">On-brand photos, reels & UGC at scale.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group glass rounded-3xl p-px hover:-translate-y-1 transition-all duration-300 fade-up"
+                    style="transition-delay:0.1s">
+                    <div class="h-full rounded-3xl bg-[#0b0c10] p-7">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-600/30 to-cyan-600/10 border border-cyan-500/20 grid place-items-center group-hover:scale-110 transition">
+                            <i data-lucide="trending-up" class="w-5 h-5 text-cyan-300"></i>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold">Performance Marketing</h3>
+                        <p class="mt-2 text-sm text-zinc-400">Meta & Google campaigns optimized by AI.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group glass rounded-3xl p-px hover:-translate-y-1 transition-all duration-300 fade-up"
+                    style="transition-delay:0.15s">
+                    <div class="h-full rounded-3xl bg-[#0b0c10] p-7">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600/30 to-emerald-600/10 border border-emerald-500/20 grid place-items-center group-hover:scale-110 transition">
+                            <i data-lucide="share-2" class="w-5 h-5 text-emerald-300"></i>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold">Social Media Automation</h3>
+                        <p class="mt-2 text-sm text-zinc-400">Auto-post, reply, and grow 24/7.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="group glass rounded-3xl p-px hover:-translate-y-1 transition-all duration-300 fade-up"
+                    style="transition-delay:0.2s">
+                    <div class="h-full rounded-3xl bg-[#0b0c10] p-7">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-600/30 to-amber-600/10 border border-amber-500/20 grid place-items-center group-hover:scale-110 transition">
+                            <i data-lucide="users" class="w-5 h-5 text-amber-300"></i>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold">AI Influencer Matching</h3>
+                        <p class="mt-2 text-sm text-zinc-400">Find perfect creators, predict ROI.</p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="group glass rounded-3xl p-px hover:-translate-y-1 transition-all duration-300 fade-up"
+                    style="transition-delay:0.25s">
+                    <div class="h-full rounded-3xl bg-[#0b0c10] p-7">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600/30 to-blue-600/10 border border-blue-500/20 grid place-items-center group-hover:scale-110 transition">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-blue-300"></i>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold">Analytics & Reporting</h3>
+                        <p class="mt-2 text-sm text-zinc-400">Clear dashboards. Real revenue insights.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work" class="py-24 sm:py-28 border-t border-white/5 bg-gradient-to-b from-transparent to-white/[0.02]">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="flex items-end justify-between gap-6 fade-up">
+                <div>
+                    <h2 class="text-4xl sm:text-5xl font-bold tracking-tight">Featured work</h2>
+                    <p class="mt-2 text-zinc-400">Real brands. Real results. All powered by AI.</p>
+                </div>
+                <a href="#contact" class="hidden sm:inline-flex text-sm text-zinc-300 hover:text-white">Start a project
+                    →</a>
+            </div>
+
+            <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Card 1 -->
+                <article
+                    class="group relative overflow-hidden rounded-3xl glass p-px hover:-translate-y-1 transition-all fade-up">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?q=80&w=1200&auto=format"
+                            alt="D2C Skincare"
+                            class="h-72 w-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-0 p-5">
+                            <div class="text-xs uppercase tracking-widest text-zinc-400">D2C Skincare</div>
+                            <div class="mt-1 text-lg font-semibold">3.2x ROAS in 30 days</div>
+                            <div
+                                class="mt-2 inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">
+                                AI Video Ads</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article
+                    class="group relative overflow-hidden rounded-3xl glass p-px hover:-translate-y-1 transition-all fade-up"
+                    style="transition-delay:0.05s">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1200&auto=format"
+                            alt="Local Cafe"
+                            class="h-72 w-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-0 p-5">
+                            <div class="text-xs uppercase tracking-widest text-zinc-400">Local Cafe Chain</div>
+                            <div class="mt-1 text-lg font-semibold">12k leads with AI reels</div>
+                            <div
+                                class="mt-2 inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/20">
+                                Content Studio</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article
+                    class="group relative overflow-hidden rounded-3xl glass p-px hover:-translate-y-1 transition-all fade-up"
+                    style="transition-delay:0.1s">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1200&auto=format"
+                            alt="Luxury Watches"
+                            class="h-72 w-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-0 p-5">
+                            <div class="text-xs uppercase tracking-widest text-zinc-400">Luxury Watches</div>
+                            <div class="mt-1 text-lg font-semibold">48% lower CAC</div>
+                            <div
+                                class="mt-2 inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/20">
+                                Performance</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article
+                    class="group relative overflow-hidden rounded-3xl glass p-px hover:-translate-y-1 transition-all fade-up">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format"
+                            alt="Fitness App"
+                            class="h-72 w-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-0 p-5">
+                            <div class="text-xs uppercase tracking-widest text-zinc-400">Fitness App</div>
+                            <div class="mt-1 text-lg font-semibold">4.1x ROAS, 22k installs</div>
+                            <div
+                                class="mt-2 inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/20">
+                                AI UGC</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5 -->
+                <article
+                    class="group relative overflow-hidden rounded-3xl glass p-px hover:-translate-y-1 transition-all fade-up"
+                    style="transition-delay:0.05s">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1200&auto=format"
+                            alt="Beauty Brand"
+                            class="h-72 w-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-0 p-5">
+                            <div class="text-xs uppercase tracking-widest text-zinc-400">Beauty Brand UGC</div>
+                            <div class="mt-1 text-lg font-semibold">2.8M views in 14 days</div>
+                            <div
+                                class="mt-2 inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/20">
+                                Influencer AI</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6 -->
+                <article
+                    class="group relative overflow-hidden rounded-3xl glass p-px hover:-translate-y-1 transition-all fade-up"
+                    style="transition-delay:0.1s">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format"
+                            alt="B2B SaaS"
+                            class="h-72 w-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-0 p-5">
+                            <div class="text-xs uppercase tracking-widest text-zinc-400">B2B SaaS</div>
+                            <div class="mt-1 text-lg font-semibold">67 SQLs from AI videos</div>
+                            <div
+                                class="mt-2 inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/20">
+                                LinkedIn Ads</div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="py-24 sm:py-32">
+        <div class="mx-auto max-w- px-6 lg:px-8">
+            <div class="max-w- fade-up">
+                <h2 class="text- sm:text- font-bold tracking-tight">From brief to breakthrough</h2>
+                <p class="mt-3 text-zinc-400">Our 4-step system ships faster and learns faster.</p>
+            </div>
+            <div class="mt-14 grid lg:grid-cols-4 gap-5">
+                <div class="relative glass rounded- p-7 fade-up">
+                    <div class="text- text-zinc-500">01</div>
+                    <div class="mt-3 w-10 h-10 rounded-xl bg-white/5 grid place-items-center"><i data-lucide="search"
+                            class="w-5 h-5"></i></div>
+                    <h3 class="mt-4 font-semibold text-lg">Discover</h3>
+                    <p class="mt-2 text-sm text-zinc-400">Audit brand, goals, audience. 60-min kickoff.</p>
+                </div>
+                <div class="relative glass rounded- p-7 fade-up" style="transition-delay:0.05s">
+                    <div class="text- text-zinc-500">02</div>
+                    <div class="mt-3 w-10 h-10 rounded-xl bg-white/5 grid place-items-center"><i data-lucide="wand-2"
+                            class="w-5 h-5"></i></div>
+                    <h3 class="mt-4 font-semibold text-lg">Create with AI</h3>
+                    <p class="mt-2 text-sm text-zinc-400">Generate ads, scripts, and variants in hours.</p>
+                </div>
+                <div class="relative glass rounded- p-7 fade-up" style="transition-delay:0.1s">
+                    <div class="text- text-zinc-500">03</div>
+                    <div class="mt-3 w-10 h-10 rounded-xl bg-white/5 grid place-items-center"><i data-lucide="rocket"
+                            class="w-5 h-5"></i></div>
+                    <h3 class="mt-4 font-semibold text-lg">Launch</h3>
+                    <p class="mt-2 text-sm text-zinc-400">Multi-channel deployment in 48 hours.</p>
+                </div>
+                <div class="relative glass rounded- p-7 fade-up" style="transition-delay:0.15s">
+                    <div class="text- text-zinc-500">04</div>
+                    <div class="mt-3 w-10 h-10 rounded-xl bg-white/5 grid place-items-center"><i data-lucide="activity"
+                            class="w-5 h-5"></i></div>
+                    <h3 class="mt-4 font-semibold text-lg">Optimize</h3>
+                    <p class="mt-2 text-sm text-zinc-400">Daily AI tuning for ROAS, not vanity metrics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why AI -->
+    <section class="py-20 border-y border-white/5 bg-white/[0.01]">
+        <div class="mx-auto max-w- px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 fade-up">
+                    <h3 class="text- font-bold leading-tight">Why brands switch to intactads</h3>
+                    <p class="mt-3 text-zinc-400">AI isn't a gimmick here. It's your unfair advantage.</p>
+                </div>
+                <div class="lg:col-span-2 grid sm:grid-cols-3 gap-4">
+                    <div class="glass rounded-2xl p-5 fade-up" style="transition-delay:0.05s">
+                        <i data-lucide="zap" class="w-5 h-5 text-amber-300"></i>
+                        <div class="mt-3 font-semibold">Speed to Market</div>
+                        <p class="mt-1 text-sm text-zinc-400">Launch campaigns 10x faster with generative AI.</p>
+                    </div>
+                    <div class="glass rounded-2xl p-5 fade-up" style="transition-delay:0.1s">
+                        <i data-lucide="target" class="w-5 h-5 text-cyan-300"></i>
+                        <div class="mt-3 font-semibold">Predictable Scale</div>
+                        <p class="mt-1 text-sm text-zinc-400">AI finds winners before you waste budget.</p>
+                    </div>
+                    <div class="glass rounded-2xl p-5 fade-up" style="transition-delay:0.15s">
+                        <i data-lucide="brain" class="w-5 h-5 text-violet-300"></i>
+                        <div class="mt-3 font-semibold">Creative Edge</div>
+                        <p class="mt-1 text-sm text-zinc-400">Infinite variations that never fatigue.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 sm:py-32">
+        <div class="mx-auto max-w- px-6 lg:px-8">
+            <div class="max-w- fade-up">
+                <h2 class="text- sm:text- font-bold tracking-tight">Client love</h2>
+            </div>
+            <div class="mt-12 grid md:grid-cols-3 gap-5">
+                <div class="glass rounded- p-7 fade-up">
+                    <div class="flex gap-1 text-amber-400"><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i
+                            data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star"
+                            class="w-4 h-4 fill-amber-400"></i><i data-lucide="star"
+                            class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                    </div>
+                    <p class="mt-4 text- leading-relaxed text-zinc-300">“intactads took us from ₹2L to ₹18L/month in ad
+                        spend with better ROAS. Their AI videos outperform our agency shoots.”</p>
+                    <div class="mt-5 text-sm"><span class="font-medium">Aisha M.</span> <span class="text-zinc-500">—
+                            D2C Founder, Mumbai</span></div>
+                </div>
+                <div class="glass rounded- p-7 fade-up" style="transition-delay:0.05s">
+                    <div class="flex gap-1 text-amber-400"><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i
+                            data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star"
+                            class="w-4 h-4 fill-amber-400"></i><i data-lucide="star"
+                            class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                    </div>
+                    <p class="mt-4 text- leading-relaxed text-zinc-300">“48-hour turnaround is real. We get fresh
+                        creatives every week without briefing hell.”</p>
+                    <div class="mt-5 text-sm"><span class="font-medium">Rohan P.</span> <span class="text-zinc-500">—
+                            Cafe Chain, Surat</span></div>
+                </div>
+                <div class="glass rounded- p-7 fade-up" style="transition-delay:0.1s">
+                    <div class="flex gap-1 text-amber-400"><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i
+                            data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star"
+                            class="w-4 h-4 fill-amber-400"></i><i data-lucide="star"
+                            class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                    </div>
+                    <p class="mt-4 text- leading-relaxed text-zinc-300">“Finally, marketing that speaks data. Clear
+                        reports, zero fluff.”</p>
+                    <div class="mt-5 text-sm"><span class="font-medium">Dev S.</span> <span class="text-zinc-500">—
+                            SaaS, Bengaluru</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-24 sm:py-28 border-t border-white/5">
+        <div class="mx-auto max-w- px-6 lg:px-8">
+            <div class="max-w- mx-auto text-center fade-up">
+                <h2 class="text- sm:text- font-bold tracking-tight">Simple pricing, serious scale</h2>
+                <p class="mt-3 text-zinc-400">Pick a plan. Upgrade anytime. All plans include AI creative engine.</p>
+            </div>
+            <div class="mt-14 grid lg:grid-cols-3 gap-5 max-w- mx-auto">
+                <!-- Starter -->
+                <div class="glass rounded- p- fade-up">
+                    <div class="h-full rounded- bg-[#0b0c10] p-8 flex flex-col">
+                        <h3 class="text-xl font-semibold">Starter</h3>
+                        <div class="mt-4 flex items-baseline gap-2"><span class="text- font-bold">₹49k</span><span
+                                class="text-zinc-500">/mo</span></div>
+                        <p class="mt-2 text-sm text-zinc-400">For testing AI ads</p>
+                        <ul class="mt-6 space-y-3 text-sm">
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>10 AI video ads / month</li>
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>2 platforms (Meta/Google)</li>
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>Weekly reports</li>
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>Basic automations</li>
+                        </ul>
+                        <a href="#contact"
+                            class="mt-8 inline-flex h-11 items-center justify-center rounded-xl bg-white/10 hover:bg-white/15 transition font-medium">Choose
+                            Starter</a>
+                    </div>
+                </div>
+                <!-- Growth -->
+                <div class="relative glass rounded- p-[1.5px] bg-gradient-to-b from-violet-600/50 to-cyan-500/50 glow fade-up"
+                    style="transition-delay:0.05s">
+                    <div
+                        class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text- font-semibold bg-white text-black">
+                        MOST POPULAR</div>
+                    <div class="h-full rounded- bg-[#0b0c10] p-8 flex flex-col">
+                        <h3 class="text-xl font-semibold">Growth</h3>
+                        <div class="mt-4 flex items-baseline gap-2"><span
+                                class="text- font-bold gradient-text">₹1.25L</span><span
+                                class="text-zinc-500">/mo</span></div>
+                        <p class="mt-2 text-sm text-zinc-400">For scaling brands</p>
+                        <ul class="mt-6 space-y-3 text-sm">
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>30 AI videos + UGC</li>
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>4 platforms + retargeting</li>
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>Daily optimization</li>
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>AI influencer matching</li>
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>WhatsApp priority support</li>
+                        </ul>
+                        <a href="#contact"
+                            class="mt-8 inline-flex h-11 items-center justify-center rounded-xl bg-white text-black font-semibold hover:translate-y-[-1px] transition shine">Choose
+                            Growth</a>
+                    </div>
+                </div>
+                <!-- Scale -->
+                <div class="glass rounded- p- fade-up" style="transition-delay:0.1s">
+                    <div class="h-full rounded- bg-[#0b0c10] p-8 flex flex-col">
+                        <h3 class="text-xl font-semibold">Scale</h3>
+                        <div class="mt-4 flex items-baseline gap-2"><span class="text- font-bold">₹2.75L</span><span
+                                class="text-zinc-500">/mo</span></div>
+                        <p class="mt-2 text-sm text-zinc-400">Full-stack AI marketing</p>
+                        <ul class="mt-6 space-y-3 text-sm">
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>Unlimited creatives</li>
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>Full funnel + CRO</li>
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>Custom AI models</li>
+                            <li class="flex gap-2.5"><i data-lucide="check"
+                                    class="w-4 h-4 text-emerald-400 mt-0.5"></i>Dedicated strategist</li>
+                        </ul>
+                        <a href="#contact"
+                            class="mt-8 inline-flex h-11 items-center justify-center rounded-xl bg-white/10 hover:bg-white/15 transition font-medium">Choose
+                            Scale</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 sm:py-32">
+        <div class="mx-auto max-w- px-6 lg:px-8">
+            <div class="grid lg:grid-cols-5 gap-10">
+                <div class="lg:col-span-3 fade-up">
+                    <h2 class="text- sm:text- font-bold tracking-tight">Let's build your next winner</h2>
+                    <p class="mt-3 text-zinc-400 max-w-">Tell us about your brand. We'll reply within 4 hours with a
+                        free AI ad audit.</p>
+                    <form id="contactForm" class="mt-8 space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs text-zinc-500">Name</label>
+                                <input required type="text"
+                                    class="mt-1 w-full h-12 px-4 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/20 transition"
+                                    placeholder="Your name">
+                            </div>
+                            <div>
+                                <label class="text-xs text-zinc-500">Email</label>
+                                <input required type="email"
+                                    class="mt-1 w-full h-12 px-4 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/20 transition"
+                                    placeholder="you@brand.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs text-zinc-500">Message</label>
+                            <textarea required rows="4"
+                                class="mt-1 w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/20 transition"
+                                placeholder="What are you selling? What's your monthly ad budget?"></textarea>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <button type="submit"
+                                class="shine inline-flex items-center justify-center gap-2 px-6 h-12 rounded-xl bg-white text-black font-semibold hover:translate-y-[-1px] transition">
+                                <i data-lucide="send" class="w-4 h-4"></i> Send Message
+                            </button>
+                            <a href="https://wa.me/919876543210" target="_blank"
+                                class="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-xl glass hover:bg-white/10 transition">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                            </a>
+                        </div>
+                        <p id="formNote" class="text-xs text-emerald-400 hidden">Thanks! We'll be in touch shortly.</p>
+                    </form>
+                </div>
+                <div class="lg:col-span-2 fade-up" style="transition-delay:0.1s">
+                    <div class="glass rounded- p-8 sticky top-">
+                        <h3 class="font-semibold text-lg">Contact</h3>
+                        <div class="mt-6 space-y-4 text-sm">
+                            <a href="mailto:hello@intactads.com" class="flex items-center gap-3 group">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-white/5 grid place-items-center group-hover:bg-white/10 transition">
+                                    <i data-lucide="mail" class="w-4 h-4"></i></div>
+                                <div>
+                                    <div class="text-zinc-500 text-xs">Email</div>
+                                    <div class="group-hover:text-white transition">marketingintactads@gmail.com</div>
+                                </div>
+                            </a>
+                            <a href="tel:+919876543210" class="flex items-center gap-3 group">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-white/5 grid place-items-center group-hover:bg-white/10 transition">
+                                    <i data-lucide="phone" class="w-4 h-4"></i></div>
+                                <div>
+                                    <div class="text-zinc-500 text-xs">Phone</div>
+                                    <div class="group-hover:text-white transition">+91 95101 64842 /+91 87991 90509
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="https://instagram.com/intactads" target="_blank"
+                                class="flex items-center gap-3 group">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-white/5 grid place-items-center group-hover:bg-white/10 transition">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                        <circle cx="12" cy="12" r="4" />
+                                        <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
+                                    </svg></div>
+                                <div>
+                                    <div class="text-zinc-500 text-xs">Instagram</div>
+                                    <div class="group-hover:text-white transition">@intactads</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-white/10">
+                            <div class="text-xs text-zinc-500">Headquarters</div>
+                            <div class="mt-1 text-sm">Ahmedabad, Gujarat, India — serving brands globally</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-10">
+        <div class="mx-auto max-w- px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5">
+                    <div
+                        class="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-600 to-cyan-400 grid place-items-center">
+                        <span class="font-black text-black text-xs">i</span>
+                    </div>
+                    <span class="font-semibold">intact<span class="gradient-text">ads</span></span>
+                </div>
+                <div class="text-center sm:text-right">
+                    <div class="text-sm text-zinc-400">© 2026 intactads.Ahmedabad, Gujarat.</div>
+                    <div class="text-xs text-zinc-500 mt-1">Artificial Intelligence & Media Marketing</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Icons
+        lucide.createIcons();
+
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn?.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        const onScroll = () => {
+            if (window.scrollY > 10) {
+                navbar.querySelector('div > div').classList.add('shadow-2xl', 'shadow-black/20');
+            } else {
+                navbar.querySelector('div > div').classList.remove('shadow-2xl', 'shadow-black/20');
+            }
+        };
+        window.addEventListener('scroll', onScroll);
+
+        // Fade up on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Form
+        const form = document.getElementById('contactForm');
+        const note = document.getElementById('formNote');
+        form?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            note.classList.remove('hidden');
+            form.reset();
+            setTimeout(() => note.classList.add('hidden'), 4000);
+        });
+    </script>
+</body>
+
+</html>
